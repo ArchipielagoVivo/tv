@@ -222,7 +222,7 @@ y la atribución UTM/AV.
 
 Los enlaces externos no reciben esos parámetros.
 
-Algunos eventos, como el inicio de la emisión y los errores, incluyen datos técnicos: navegador (`user_agent`), plataforma, tipo de dispositivo y conexión.
+Algunos eventos, como el inicio de la emisión y los errores, incluyen datos técnicos: plataforma, tipo de dispositivo y conexión. `app.js` añade también el navegador (`user_agent`), pero `analytics.js` lo descarta y no se envía.
 
 ## Reproductor
 
