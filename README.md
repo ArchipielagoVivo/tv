@@ -13,22 +13,20 @@
 
 ## Estado actual
 
-La portada `index.html` ya no reproduce una única playlist aleatoria. Consume el feed público TV schema v2 de Archipiélago Vivo.
-
-El frontend debe leer el feed estático publicado en:
+La portada `index.html` lee el feed estático publicado en:
 
 ```text
 https://data.archipielagovivo.org/tv/feed.json
 ```
 
-La fuente de verdad continúa estando en Google Sheets y Apps Script, pero los navegadores no deben consultar directamente esa API. El repositorio público de datos actúa como capa estática intermedia:
+Los canales, los programas, la parrilla y el catálogo están en una hoja de Google. A ellos se suman los vídeos de presentación de las fichas verificadas, que salen de la base de datos de [`archipielagovivo-app`](https://github.com/ArchipielagoVivo/archipielagovivo-app). Los navegadores no consultan directamente ninguno de los dos. El repositorio público de datos actúa como capa estática intermedia:
 
 ```text
 Google Sheets
     ↓
 Apps Script
     ↓
-GitHub Action
+GitHub Action  ◄── vídeos de las fichas verificadas (Supabase)
     ↓
 data.archipielagovivo.org/tv/feed.json
     ↓
@@ -199,23 +197,11 @@ El destino siempre es el `map_url` recibido del JSON.
 
 ## Header
 
-El header replica la navegación actual de Archipiélago Vivo:
-
-- Qué es
-- Mapa
-- Agenda
-- Inscripción
-- TV
-- Comunidad
-- Contacto
-
-`Comunidad` abre WhatsApp en una pestaña nueva.
-
-El selector de canal se mantiene como control propio de TV.
+El logotipo y el enlace del header llevan a [archipielagovivo.org](https://archipielagovivo.org/), donde está el menú común. El selector de canal es propio de la TV.
 
 ## Analítica de navegación
 
-`analytics.js` comparte la sesión efímera de Archipiélago Vivo entre el dominio principal y sus subdominios, sin cookies ni almacenamiento persistente para analítica.
+La TV carga `https://archipielagovivo.org/analytics.js`, que está en la carpeta `web/` de `archipielagovivo-app`. Comparte la sesión efímera de Archipiélago Vivo entre el dominio principal y sus subdominios, sin cookies ni almacenamiento persistente para analítica.
 
 TV se registra como:
 
@@ -223,7 +209,7 @@ TV se registra como:
 /@tv/
 ```
 
-para distinguirla de la portada principal y de Inscripción.
+para distinguirla de la web principal.
 
 Los enlaces internos de Archipiélago Vivo heredan:
 
@@ -234,7 +220,9 @@ av_entry
 
 y la atribución UTM/AV.
 
-Los enlaces externos, incluida la Comunidad de WhatsApp, no reciben esos parámetros.
+Los enlaces externos no reciben esos parámetros.
+
+Algunos eventos, como el inicio de la emisión y los errores, incluyen datos técnicos: navegador (`user_agent`), plataforma, tipo de dispositivo y conexión.
 
 ## Reproductor
 
@@ -296,10 +284,10 @@ ArchipielagoVivo/data
 
 ```text
 AJUSTES_UI_CONTINUIDAD.md   notas y ajustes de continuidad e interfaz
-CAMBIOS_IMPLEMENTADOS.md    registro de cambios ya implementados
+CAMBIOS_IMPLEMENTADOS.md    registro de cambios antiguos
+BACKEND_CAMBIO_REQUERIDO.txt  cambio pendiente en Apps Script para Vimeo, PeerTube y vídeo directo
 CNAME                       dominio tv.archipielagovivo.org
 README.md                   documentación del proyecto
-analytics.js                analítica de navegación
 android-chrome-192x192.png  icono para Android/Chrome
 android-chrome-512x512.png  icono para Android/Chrome
 app.js                      datos, reproductor, UI y continuidad
@@ -308,11 +296,18 @@ favicon-16x16.png           favicon 16×16
 favicon-32x32.png           favicon 32×32
 favicon.ico                 favicon principal
 index.html                  interfaz
-logo.svg                    identidad
+logo.svg, logo.png          identidad
+logo-social-1200x630.*      imagen para compartir la TV
+robots.txt, sitemap.xml     buscadores
+structured-data.jsonld      datos para buscadores
 site.webmanifest            manifiesto web/PWA
 styles.css                  diseño responsive
+tv-info.css                 panel de información de la emisión
 tv-engine.js                motor determinista de parrilla
 tv-player.js                adaptadores YouTube, Vimeo, PeerTube y vídeo directo
+```
+
+Los archivos `20260815 - README …` y `20260816 - README …`, `CAMBIOS_IMPLEMENTADOS.md` y `AJUSTES_UI_CONTINUIDAD.md` son notas de cambios antiguos. Pueden describir cosas que ya no son así.
 
 ## Contrato de datos
 
@@ -372,6 +367,6 @@ Entre las mejoras prioritarias del frontend:
 
 ## Proyecto
 
-Más información, mapa, agenda y vías de participación en:
+Más información, mapa y formas de participar en:
 
 **[archipielagovivo.org](https://archipielagovivo.org/)**
